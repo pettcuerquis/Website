@@ -516,37 +516,23 @@ addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set
 <div class="more"><button class="btn light" id="more" type="button" aria-expanded="false" aria-controls="extra"><span class="lbl">Show more</span> <span class="arr">↓</span></button></div></section>
 
 <section class="black quotes" id="testimonials"><style>
-.says{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.say{grid-column:span 2;margin:0;padding:28px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#0a0a0a;transition:transform .3s}
-.say:hover{transform:translateY(-5px)}
-.say::before{content:"\201C";font:600 4rem/.7 Oswald;height:2rem}
-.say blockquote{margin:0 0 auto;font-size:1rem;line-height:1.6}
+.qrows{display:grid;gap:16px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.qtrack{display:flex;width:max-content;animation:qslide 55s linear infinite}
+.qrow.rev .qtrack{animation-direction:reverse;animation-duration:65s}
+.qrows:hover .qtrack{animation-play-state:paused}
+.set{display:flex;gap:16px;padding-right:16px}
+@keyframes qslide{to{transform:translateX(-50%)}}
+.say{width:min(420px,82vw);margin:0;padding:28px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#0a0a0a;transition:transform .3s}
+.qrow.rev .say{width:min(360px,76vw)}
+.say:hover{transform:translateY(-6px) scale(1.02)}
+.say::before{content:"\201C";font:600 4rem/.7 Oswald;height:2rem;align-self:flex-start}
+.say blockquote{margin:0 0 auto;font-size:1.15rem;line-height:1.5}
+.qrow.rev .say blockquote{font-size:1rem}
 .say figcaption{border-top:1px solid rgba(0,0,0,.2);padding-top:14px;font:600 .9rem Oswald;text-transform:uppercase;letter-spacing:.04em}
-.say1,.say2{grid-column:span 3}
-.say1 blockquote,.say2 blockquote{font-size:1.3rem;line-height:1.45}
 .say1{background:#c8f169}.say2{background:#e0d4ff}.say3{background:#ffd3b0}.say4{background:#cfd9ff}.say5{background:#f4f2ec}
-@media(max-width:900px){.say{grid-column:span 3}.say5{grid-column:span 6}}
-@media(max-width:600px){.say{grid-column:span 6;padding:22px}.say1 blockquote,.say2 blockquote{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){.say{transition:none}.say:hover{transform:none}}
-/* entrance: cards rise in one after another, then the quote mark pops. "translate" leaves hover's transform free */
-.says.wait .say{opacity:0;translate:0 60px;scale:.94}
-.says.wait .say::before{opacity:0;scale:.3}
-.says.in .say{animation:sayIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*.14s)}
-.says.in .say::before{animation:markIn .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--n)*.14s + .35s)}
-.say::before{align-self:flex-start;transition:rotate .3s}
-.say:hover::before{rotate:-10deg}
-@keyframes sayIn{from{opacity:0;translate:0 60px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
-@keyframes markIn{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
-</style><div class="wrap"><h2>What clients say</h2><div class="says">
-<figure class="say say1" style="--n:0"><blockquote>Pett understood our vision and turned it into a professional website. Great communication and attention to detail!</blockquote><figcaption>Website Development Client</figcaption></figure>
-<figure class="say say2" style="--n:1"><blockquote>Pett made our CRM and automation processes much easier to manage. Reliable, knowledgeable, and efficient!</blockquote><figcaption>Agency Client</figcaption></figure>
-<figure class="say say3" style="--n:2"><blockquote>The funnel looks fantastic and works exactly as we needed. Pett was responsive and delivered quality work.</blockquote><figcaption>Marketing Agency Client</figcaption></figure>
-<figure class="say say4" style="--n:3"><blockquote>Pett helped us simplify repetitive tasks through automation. It has made our daily operations much smoother!</blockquote><figcaption>Business Owner</figcaption></figure>
-<figure class="say say5" style="--n:4"><blockquote>A dependable developer who understands both the technical and business sides. Always willing to help solve problems!</blockquote><figcaption>Long-Term Client</figcaption></figure>
-</div></div><script>
-(function(){var g=document.querySelector('.says');if(!g||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;g.classList.add('wait');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.replace('wait','in');o.disconnect()}},{threshold:.15});o.observe(g)})();
-</script>
-</section>
+/* no motion: one swipeable row, the duplicate sets are hidden */
+@media(prefers-reduced-motion:reduce){.qrows{-webkit-mask-image:none;mask-image:none;overflow-x:auto}.qrow.rev,.set[aria-hidden]{display:none}.qtrack{animation:none}.say{transition:none}.say:hover{transform:none}}
+</style><div class="wrap"><h2>What clients say</h2></div><div class="qrows"><div class="qrow "><div class="qtrack"><div class="set"><figure class="say say1"><blockquote>Pett understood our vision and turned it into a professional website. Great communication and attention to detail!</blockquote><figcaption>Website Development Client</figcaption></figure><figure class="say say2"><blockquote>Pett made our CRM and automation processes much easier to manage. Reliable, knowledgeable, and efficient!</blockquote><figcaption>Agency Client</figcaption></figure><figure class="say say3"><blockquote>The funnel looks fantastic and works exactly as we needed. Pett was responsive and delivered quality work.</blockquote><figcaption>Marketing Agency Client</figcaption></figure><figure class="say say4"><blockquote>Pett helped us simplify repetitive tasks through automation. It has made our daily operations much smoother!</blockquote><figcaption>Business Owner</figcaption></figure><figure class="say say5"><blockquote>A dependable developer who understands both the technical and business sides. Always willing to help solve problems!</blockquote><figcaption>Long-Term Client</figcaption></figure></div><div class="set" aria-hidden="true"><figure class="say say1"><blockquote>Pett understood our vision and turned it into a professional website. Great communication and attention to detail!</blockquote><figcaption>Website Development Client</figcaption></figure><figure class="say say2"><blockquote>Pett made our CRM and automation processes much easier to manage. Reliable, knowledgeable, and efficient!</blockquote><figcaption>Agency Client</figcaption></figure><figure class="say say3"><blockquote>The funnel looks fantastic and works exactly as we needed. Pett was responsive and delivered quality work.</blockquote><figcaption>Marketing Agency Client</figcaption></figure><figure class="say say4"><blockquote>Pett helped us simplify repetitive tasks through automation. It has made our daily operations much smoother!</blockquote><figcaption>Business Owner</figcaption></figure><figure class="say say5"><blockquote>A dependable developer who understands both the technical and business sides. Always willing to help solve problems!</blockquote><figcaption>Long-Term Client</figcaption></figure></div></div></div><div class="qrow rev"><div class="qtrack"><div class="set" aria-hidden="true"><figure class="say say5"><blockquote>A dependable developer who understands both the technical and business sides. Always willing to help solve problems!</blockquote><figcaption>Long-Term Client</figcaption></figure><figure class="say say4"><blockquote>Pett helped us simplify repetitive tasks through automation. It has made our daily operations much smoother!</blockquote><figcaption>Business Owner</figcaption></figure><figure class="say say3"><blockquote>The funnel looks fantastic and works exactly as we needed. Pett was responsive and delivered quality work.</blockquote><figcaption>Marketing Agency Client</figcaption></figure><figure class="say say2"><blockquote>Pett made our CRM and automation processes much easier to manage. Reliable, knowledgeable, and efficient!</blockquote><figcaption>Agency Client</figcaption></figure><figure class="say say1"><blockquote>Pett understood our vision and turned it into a professional website. Great communication and attention to detail!</blockquote><figcaption>Website Development Client</figcaption></figure></div><div class="set" aria-hidden="true"><figure class="say say5"><blockquote>A dependable developer who understands both the technical and business sides. Always willing to help solve problems!</blockquote><figcaption>Long-Term Client</figcaption></figure><figure class="say say4"><blockquote>Pett helped us simplify repetitive tasks through automation. It has made our daily operations much smoother!</blockquote><figcaption>Business Owner</figcaption></figure><figure class="say say3"><blockquote>The funnel looks fantastic and works exactly as we needed. Pett was responsive and delivered quality work.</blockquote><figcaption>Marketing Agency Client</figcaption></figure><figure class="say say2"><blockquote>Pett made our CRM and automation processes much easier to manage. Reliable, knowledgeable, and efficient!</blockquote><figcaption>Agency Client</figcaption></figure><figure class="say say1"><blockquote>Pett understood our vision and turned it into a professional website. Great communication and attention to detail!</blockquote><figcaption>Website Development Client</figcaption></figure></div></div></div></div></section>
 <section class="ai" id="ai"><div class="wrap">
 <div class="ai-head"><h2>How I help your business with AI</h2><p>I connect AI to the tools your team already uses, so leads get answered, calls get booked and repetitive work runs on its own. I pick the right AI for each job instead of forcing one tool to do everything.</p></div>
 <div class="flow" role="img" aria-label="Example automation: lead comes in, AI responds, CRM updates, call booked">
