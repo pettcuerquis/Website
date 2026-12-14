@@ -331,6 +331,25 @@ header nav{gap:14px}
 .btn.line2:hover{background:var(--ink);color:var(--cream)}
 }
 @keyframes shine{to{left:130%}}
+/* animated icons: gentle loops, pop/spin on hover */
+.svc .ic svg{animation:icf 3.2s ease-in-out infinite}
+.svc:nth-child(2) .ic svg{animation-delay:-.8s}.svc:nth-child(3) .ic svg{animation-delay:-1.6s}.svc:nth-child(4) .ic svg{animation-delay:-2.4s}
+.svc:hover .ic svg{animation:icpop .7s cubic-bezier(.3,1.6,.5,1)}
+.svc .top span:last-child{display:inline-block;transition:transform .3s}
+.svc:hover .top span:last-child{transform:translate(4px,-4px)}
+.soc a svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.soc a:hover svg{transform:rotate(360deg) scale(1.15)}
+.flow>i{display:inline-block;animation:arrow 1.4s ease-in-out infinite}
+.flow>i:nth-of-type(2){animation-delay:-.45s}.flow>i:nth-of-type(3){animation-delay:-.9s}
+.tool .mk{animation:icf 3.6s ease-in-out infinite;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tool:nth-child(3) .mk{animation-delay:-1.2s}.tool:nth-child(4) .mk{animation-delay:-2.4s}.tool:nth-child(5) .mk{animation-delay:-.6s}
+.tool:hover .mk{animation:none;transform:rotate(360deg) scale(1.15)}
+#more[aria-expanded=false] .arr{animation:arrdown 1.3s ease-in-out infinite}
+@keyframes icf{50%{transform:translateY(-3px)}}
+@keyframes icpop{40%{transform:scale(1.35) rotate(-14deg)}100%{transform:none}}
+@keyframes arrow{50%{transform:translateX(6px)}}
+@keyframes arrdown{50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.svc .ic svg,.flow>i,.tool .mk,#more .arr{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}.btn:hover::after{animation:none}}
 @media(max-width:760px){.facts{grid-template-columns:1fr}}
 @media(max-width:760px){.chip2{font-size:.7rem;padding:6px 15px 6px 6px}.chip2 b{width:24px;height:24px;font-size:.52rem}}
