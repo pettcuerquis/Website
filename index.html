@@ -477,10 +477,15 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 .dev .hit{background:#fff;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:translate .4s cubic-bezier(.2,.7,.2,1)}
 .dev:hover .hit,.dev:focus-visible .hit{translate:0 -2.5%}
 .dev .scr{position:absolute;inset:0;overflow:hidden;border-radius:8px;background:#111}
-.dev .scr img{position:absolute;inset:auto;left:-17%;top:0;width:134%;height:auto;max-width:none;animation:pan var(--d,9s) ease-in-out var(--dl,0s) infinite alternate}
+.dev .scr img{position:absolute;inset:auto;left:0;top:0;width:100%;height:auto;max-width:none;animation:pan var(--d,9s) ease-in-out var(--dl,0s) infinite alternate}
 .dev.tr{--d:11s;--dl:-3s}.dev.bl{--d:8s;--dl:-5s}.dev.br{--d:10s;--dl:-1s}.dev.laptop{--d:12s;--dl:-7s}
 @keyframes pan{from{transform:translateY(0)}to{transform:translateY(calc(-1 * (100% - 100cqh)))}}
 .dev .hit{container-type:size}
+/* shorter than the screenshot so full-width pages have room to scroll; the info panel may grow past the card */
+.dev.bl .hit,.dev.br .hit{height:28.3%!important}
+.dev.tl .hit,.dev.tr .hit{height:29.8%!important}
+.dev.laptop .hit{height:38.2%!important}
+.dev .info{inset:auto;left:0;right:0;top:0;min-height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.dev .scr img{animation:none}}
 /* rise into place as the section scrolls in: --p:0 offset down and faded, --p:1 in place (without JS it stays in place) */
 .work{overflow-x:clip}
