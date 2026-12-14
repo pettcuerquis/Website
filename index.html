@@ -473,14 +473,14 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 .devinfo .info{display:flex;position:static;opacity:1;transform:none;font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){.dev img,.info{transition:none}.dev:hover img,.dev:focus-visible img,.dev:hover .info{transform:none}}
-/* scattered at --p:0, stacked at --p:1 (scroll sets it; without JS it stays stacked) */
+/* rise into place as the section scrolls in: --p:0 offset down and faded, --p:1 in place (without JS it stays in place) */
 .work{overflow-x:clip}
-.dev{--k:calc(1 - var(--p,1));translate:calc(var(--k)*var(--x)) calc(var(--k)*var(--y));rotate:calc(var(--k)*var(--r));transition:translate .25s ease-out,rotate .25s ease-out}
-.dev.tl{--x:-20%;--y:-12%;--r:-13deg;transform-origin:31.6% 26.3%}
-.dev.tr{--x:21%;--y:-20%;--r:11deg;transform-origin:68.4% 26.3%}
-.dev.bl{--x:-24%;--y:24%;--r:10deg;transform-origin:16.5% 63.9%}
-.dev.br{--x:25%;--y:17%;--r:-12deg;transform-origin:83.5% 63.9%}
-.dev.laptop{--x:0%;--y:42%;--r:-4deg;transform-origin:50% 68.3%}
+.dev{--k:calc(1 - var(--p,1));translate:0 calc(var(--k)*var(--y));opacity:calc(1 - var(--k)*.85);transition:translate .25s ease-out,opacity .25s ease-out}
+.dev.tl{--y:30%}
+.dev.tr{--y:42%}
+.dev.bl{--y:54%}
+.dev.br{--y:66%}
+.dev.laptop{--y:78%}
 </style><div class="wrap"><h2 class="sr">Recent web development projects</h2><span class="hand">Some recent work ↓</span><div class="stage">
 <a class="dev bl" href="https://sandiegogarageservice.com/" target="_blank" rel="noopener" aria-label="Bradbury Garage Doors, visit site"><img src="images/showcase-bl.webp" width="2000" height="1132" loading="lazy" alt=""><span class="hit" style="left:2.95%;top:44.25%;width:27.13%;height:39.32%"><span class="info"><span class="tt">Bradbury Garage Doors</span><span><span class="th">Description</span><span class="tx">Local service business site with service pages &amp; area coverage.</span></span><span><span class="th">Problem</span><span class="tx">A local service business needed to show up for the services and areas customers look for.</span></span><span><span class="th">Solution</span><span class="tx">Dedicated service pages and area coverage, so customers find the right service for their location.</span></span><span class="go">Visit site ↗</span></span></span></a>
 <a class="dev br" href="https://livefreeretirementadvisor.com/" target="_blank" rel="noopener" aria-label="Live Free Retirement, visit site"><img src="images/showcase-br.webp" width="2000" height="1132" loading="lazy" alt=""><span class="hit" style="left:69.98%;top:44.25%;width:27.13%;height:39.32%"><span class="info"><span class="tt">Live Free Retirement</span><span><span class="th">Description</span><span class="tx">Fiduciary retirement-planning site with booking flow &amp; resources.</span></span><span><span class="th">Problem</span><span class="tx">Pre-retirees needed to understand what a planning session involves before committing to one.</span></span><span><span class="th">Solution</span><span class="tx">A clear site that explains the session, offers free resources and moves visitors into a booking flow.</span></span><span class="go">Visit site ↗</span></span></span></a>
