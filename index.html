@@ -578,8 +578,12 @@ measure();rest(0);render();
 .wk h2{font:600 clamp(2.2rem,5.5vw,4.4rem)/1.05 Oswald,Impact,sans-serif;text-transform:uppercase;padding:0 24px}
 .wk h2 em{font-style:normal;color:var(--wk-em)}
 .wk-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 24px 0}
-.wk-tabs button{background:none;border:1px solid currentColor;border-radius:12px;padding:8px 16px;font:600 .9rem Poppins,sans-serif;color:inherit;cursor:pointer}
-.wk-tabs button[aria-pressed=true]{background:#0e0a0a;color:#f3f2ec}
+.wk-tabs button{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #0e0a0a;border-radius:4px;padding:11px 18px;font:600 .75rem Poppins,sans-serif;color:#0e0a0a;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background-color .25s,color .25s}
+.wk-tabs button b{font-weight:600;font-size:.65rem;background:#0e0a0a;color:#c8f169;border-radius:99px;padding:2px 8px;transition:background-color .25s,color .25s}
+.wk-tabs button:hover{transform:translateY(-3px);box-shadow:0 10px 22px -6px #0006,0 0 0 3px #c8f169aa}
+.wk-tabs button[aria-pressed=true]{background:#0e0a0a;color:#fff}
+.wk-tabs button[aria-pressed=true] b{background:#c8f169;color:#0a0a0a}
+.wk-tabs button:focus-visible,.wk-nav button:focus-visible{outline:2px solid #c8f169;outline-offset:3px}
 .wk-flow{position:relative;height:min(440px,52vh);margin-top:26px;touch-action:pan-y}
 .wk-card{position:absolute;left:50%;top:0;width:min(400px,74vw);height:100%;margin-left:calc(min(400px,74vw)/-2);transform-origin:50% 150%;background:#0e0a0a;color:#f3f2ec;border-radius:18px;overflow:hidden;text-align:left;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;box-shadow:0 24px 44px rgba(0,0,0,.3)}
 .wk-card img{width:100%;height:calc(100% - 112px);object-fit:cover;object-position:top;transition:object-position 3s linear}
@@ -592,9 +596,15 @@ measure();rest(0);render();
 .wk-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap;padding:0 24px}
 .wk-dots i{width:12px;height:12px;border-radius:99px;background:#0e0a0a33;cursor:pointer;transition:width .4s cubic-bezier(.3,1.3,.5,1),background .3s}
 .wk-dots i.on{width:44px;background:#0e0a0a}
-.wk-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px;font:600 1rem Poppins,sans-serif}
-.wk-nav button{width:46px;height:42px;background:none;border:1px solid;border-radius:12px;color:inherit;cursor:pointer;font-size:1rem}
-.wk-hint{font-size:.72rem;letter-spacing:.2em;color:#66685c;text-align:center;margin-top:6px}
+.wk-nav{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:20px}
+.wk-nav button{display:grid;place-items:center;width:46px;height:46px;background:#0e0a0a;border:0;border-radius:4px;color:#c8f169;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.wk-nav button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.wk-nav button:hover{transform:translateY(-3px);box-shadow:0 10px 22px -6px #0006,0 0 0 3px #c8f169aa}
+#wk-prev:hover svg{transform:translateX(-4px)}#wk-next:hover svg{transform:translateX(4px)}
+.wk-nav button:active{transform:scale(.94)}
+#wk-idx{min-width:96px;text-align:center;font:600 .75rem Poppins,sans-serif;letter-spacing:.12em;color:#66685c}
+#wk-idx b{font:600 2rem/1 Oswald,sans-serif;letter-spacing:0;color:#0e0a0a;margin-right:4px}
+.wk-hint{font:500 .65rem Poppins,sans-serif;text-transform:uppercase;letter-spacing:.26em;color:#66685c;text-align:center;margin-top:10px}
 @media(max-width:760px){.wk-flow{height:min(400px,48vh)}.wk-dots{gap:6px}.wk-dots i{width:8px;height:8px}.wk-dots i.on{width:26px}}
 @media(prefers-reduced-motion:reduce){.wk-card,.wk-card img,.wk-dots i{transition:none}}
 </style><div class="stick">
@@ -602,7 +612,7 @@ measure();rest(0);render();
 <div class="wk-tabs" id="wk-tabs"></div>
 <div class="wk-flow" id="wk-flow"></div>
 <div class="wk-dots" id="wk-dots" aria-hidden="true"></div>
-<div class="wk-nav"><button id="wk-prev" type="button" aria-label="Previous project">←</button><span id="wk-idx" aria-live="polite"></span><button id="wk-next" type="button" aria-label="Next project">→</button></div>
+<div class="wk-nav"><button id="wk-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span id="wk-idx" aria-live="polite"></span><button id="wk-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <p class="wk-hint">SCROLL TO FLIP THROUGH THE WORK</p>
 </div>
 <script>
@@ -615,7 +625,7 @@ function lay(){[].forEach.call(flow.children,function(c,i){var d=i-cur,a=Math.ab
  c.style.transform='translateX('+d*34+'%) rotate('+d*8+'deg) scale('+Math.max(.8,1-a*.04)+')';
  c.style.filter=d?'brightness('+Math.max(.45,.82-a*.1)+')':'none';c.style.opacity=a>3?0:1;c.style.visibility=a>3?'hidden':'';
  c.style.zIndex=50-a;c.classList.toggle('cur',!d)});
- $('#wk-idx').textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+list.length).slice(-2);
+ $('#wk-idx').innerHTML='<b>'+('0'+(cur+1)).slice(-2)+'</b>/ '+('0'+list.length).slice(-2);
  [].forEach.call($('#wk-dots').children,function(d,i){d.classList.toggle('on',i===cur)})}
 function pick(i){i=Math.max(0,Math.min(list.length-1,i));
  var st=motion&&ST.getById('work');
@@ -625,7 +635,7 @@ function deck(kind){list=kind==='All'?WORK:WORK.filter(function(w){return w.kind
  flow.replaceChildren.apply(flow,list.map(function(w,i){var c=mk('article',{className:'wk-card'}),im=mk('img',{src:w.img,alt:w.name+' screenshot',loading:'lazy'}),d=mk('div'),b=mk('b',{textContent:w.name}),s=mk('small',{textContent:w.desc}),a=mk('a',{href:w.url,target:'_blank',rel:'noopener'});
   a.setAttribute('aria-label','Visit '+w.name);d.append(b,s);c.append(im,d,a);c.onclick=function(){pick(i)};return c}));
  $('#wk-dots').replaceChildren.apply($('#wk-dots'),list.map(function(w,i){var d=mk('i');d.onclick=function(){pick(i)};return d}));lay()}
-['All','Websites','Funnels'].forEach(function(k){var n=k==='All'?WORK.length:WORK.filter(function(w){return w.kind===k}).length,b=mk('button',{type:'button',textContent:k+' '+n});
+['All','Websites','Funnels'].forEach(function(k){var n=k==='All'?WORK.length:WORK.filter(function(w){return w.kind===k}).length,b=mk('button',{type:'button',});b.innerHTML=k+' <b>'+n+'</b>';
  b.setAttribute('aria-pressed',k==='All');b.onclick=function(){[].forEach.call($('#wk-tabs').children,function(x){x.setAttribute('aria-pressed',x===b)});deck(k)};$('#wk-tabs').append(b)});
 deck('All');$('#wk-prev').onclick=function(){pick(cur-1)};$('#wk-next').onclick=function(){pick(cur+1)};
 var sx=null;flow.addEventListener('pointerdown',function(e){sx=e.clientX});
